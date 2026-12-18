@@ -1,0 +1,73 @@
+--- a/tiles.js
++++ b/tiles.js
+@@ -1,10 +1,11 @@
+-import {createTerrainAssetHandler} from './terrain_asset_handler.js';
+-import {installDistanceCityDetail} from './performance/distance-city-detail.js';
+-import {installStaleTileWork} from './performance/stale-tile-work.js';
+-import {raceWaterPolygon,RACE_WATER_DECLARATIONS,RACE_WATER_FRAGMENT} from './performance/race-water-clip.js';
+-import {AdaptiveCityBudget} from './performance/adaptive-city-budget.js';
+-import {TileParseBudget} from './performance/tile-parse-budget.js';
+-import {renderPolicy} from './performance/render-policy.js';
+-import {installTileStreamBudget} from './performance/tile-stream-budget.js';
+-import { PROJECTED_WATER_DECLARATIONS, PROJECTED_WATER_FRAGMENT } from './venue_water_projected_v1.js';
+-import { proofWaterWorldTranslation } from './visual_water_level_v2.js';
++import {createTerrainAssetHandler} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/terrain_asset_handler.js';
++import {installDistanceCityDetail} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/distance-city-detail.js';
++import {installStaleTileWork} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/stale-tile-work.js';
++import {raceWaterPolygon,RACE_WATER_DECLARATIONS,RACE_WATER_FRAGMENT} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/race-water-clip.js';
++import {AdaptiveCityBudget} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/adaptive-city-budget.js';
++import {TileParseBudget} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/tile-parse-budget.js';
++import {renderPolicy} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/render-policy.js';
++import {choosePerformanceProfile} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/performance-profile.js';
++import {installTileStreamBudget} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/tile-stream-budget.js';
++import { PROJECTED_WATER_DECLARATIONS, PROJECTED_WATER_FRAGMENT } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/venue_water_projected_v1.js';
++import { proofWaterWorldTranslation } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/visual_water_level_v2.js';
+@@ -43 +44 @@
+-function setTileCache(tiles) {
++function setTileCache(tiles, mobileBudgetMiB = null) {
+@@ -46 +47,2 @@
+-  const cap = Math.min(1.2, Math.max(0.35, Number.isFinite(req) ? req : 0.65));
++  const cap = mobileBudgetMiB === null
++    ? Math.min(1.2, Math.max(0.35, Number.isFinite(req) ? req : 0.65)) : mobileBudgetMiB / 1024;
+@@ -117,0 +120,6 @@
++    const mobile = renderBudget.mobile ? choosePerformanceProfile({mode:'light'}) : null;
++    const separateBuildings = (publicWorld || worldAssetId === '1') && (opts.buildings ?? true);
++    const cacheMiB = mobile ? renderBudget.cityCacheMiB / (separateBuildings ? 2 : 1) : null;
++    const detailTarget = mobile?.tileError ?? STREAMED_WORLD_ERROR_TARGET;
++    const motionTarget = mobile?.tileMotionError ?? STREAMED_WORLD_WAITING_ERROR_TARGET;
++    const streamLimits = {maxInFlight: mobile ? 2 : 4, startsPerFrame: 1};
+@@ -121 +129 @@
+-    const streamBudget=installTileStreamBudget(tiles,{maxInFlight:4,startsPerFrame:1});
++    const streamBudget=installTileStreamBudget(tiles,streamLimits);
+@@ -126 +134 @@
+-    tiles.errorTarget = STREAMED_WORLD_ERROR_TARGET;
++    tiles.errorTarget = detailTarget;
+@@ -132 +140 @@
+-    setTileCache(tiles);
++    setTileCache(tiles, cacheMiB);
+@@ -323 +331 @@
+-    if ((publicWorld || worldAssetId === '1') && (opts.buildings ?? true)) {
++    if (separateBuildings) {
+@@ -329,3 +337,3 @@
+-        buildingStreamBudget=installTileStreamBudget(buildings,{maxInFlight:4,startsPerFrame:1});
+-        buildings.errorTarget = STREAMED_WORLD_ERROR_TARGET * STREAMED_WORLD_BUILDING_ERROR_MULTIPLIER;
+-        setTileCache(buildings);   // same enlarged cache for the terrain-mode OSM buildings
++        buildingStreamBudget=installTileStreamBudget(buildings,streamLimits);
++        buildings.errorTarget = detailTarget * STREAMED_WORLD_BUILDING_ERROR_MULTIPLIER;
++        setTileCache(buildings, cacheMiB);   // same enlarged cache for the terrain-mode OSM buildings
+@@ -430,2 +438,2 @@
+-    let appliedErrorTarget = STREAMED_WORLD_ERROR_TARGET;
+-    let requestedErrorTarget=STREAMED_WORLD_ERROR_TARGET;
++    let appliedErrorTarget = detailTarget;
++    let requestedErrorTarget=detailTarget;
+@@ -451 +459 @@
+-      streamStats:()=>({distance:distanceDetail.snapshot(),buildingDistance:buildingDistanceDetail?.snapshot()??null,city:streamBudget.snapshot(),stale:staleWork?.snapshot()??null,staleBuildings:staleBuildings?.snapshot()??null,decode:parseBudget.snapshot(),detail:adaptiveCity?.snapshot()??null,errorTarget:appliedErrorTarget,raceWaterVertices:waterMaskUniforms.uVrRaceWaterCount.value}),
++      streamStats:()=>({cacheLimitMiB:(tiles.lruCache.maxBytesSize+(buildings?.lruCache.maxBytesSize||0))/2**20,distance:distanceDetail.snapshot(),buildingDistance:buildingDistanceDetail?.snapshot()??null,city:streamBudget.snapshot(),stale:staleWork?.snapshot()??null,staleBuildings:staleBuildings?.snapshot()??null,decode:parseBudget.snapshot(),detail:adaptiveCity?.snapshot()??null,errorTarget:appliedErrorTarget,raceWaterVertices:waterMaskUniforms.uVrRaceWaterCount.value}),
+@@ -471 +479 @@
+-          applyErrorTarget(STREAMED_WORLD_WAITING_ERROR_TARGET);
++          applyErrorTarget(motionTarget);
+@@ -525,2 +533,2 @@
+-          applyErrorTarget(STREAMED_WORLD_WAITING_ERROR_TARGET
+-            + (STREAMED_WORLD_ERROR_TARGET - STREAMED_WORLD_WAITING_ERROR_TARGET) * p);
++          applyErrorTarget(motionTarget
++            + (detailTarget - motionTarget) * p);

@@ -1,0 +1,31 @@
+{
+  "base": "https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/",
+  "assetBase": "https://martinalsen.github.io/viewregatta-race58-demo/analysis-20261217-r2/handheld/",
+  "inputs": {
+    "assets/j80/J-80_base_D.tga.png": "ec79de5cd0314b27be8969d4d88924ae7772dca3215bdb5e600d7cc9ca6de0ce",
+    "assets/j80/J-80_base_N.tga.png": "380974ee15670a61ee8468af9f279c3dfcdce8fcbdbd2359faaebde7dcf249be",
+    "assets/j80/J-80_base_R.tga.png": "dec96084b017c4aa193ee25e9e2109af02eb76ed6bf75190e2078d132c5b4cac",
+    "assets/j80/J-80_base_A.tga.png": "01fc3c8cfbee1b962902f1d6c9e6a0f30237e65213eaacc76b748d942895fb95",
+    "assets/j80/J-80_sail_D.tga.png": "924a43d3b56a98f824ce8cb46a2897174b0918dfc9068564f29fe589b58abdb7",
+    "assets/j80/J-80_sail_N.tga.png": "e57cb2248403417ff0c7fc72ff0678f06301e4ecf1a4c1e4facd9586338734c0",
+    "assets/j80/J-80_sail_R.tga.png": "0b2ef42ce42a72cbd838acf754682041afadb7d12b446e2d48220fa105baacac",
+    "j80.js": "d0184c06421faa15e9889138a278df2ef0fe91516673737014cfe12f8469ef87",
+    "tiles.js": "a5670daa35d98dd8a3ea9726194138ad50a62a720c23a5e1bd5efa3fd93a02ce",
+    "visual_tokens_v2.js": "35faff375ea5050cf498eecc2be754e8eae7a63b0e682e039ecac2d391e984e0"
+  },
+  "modules": {
+    "./j80.js": "https://martinalsen.github.io/viewregatta-race58-demo/analysis-20261217-r2/handheld/j80-c521cf6cc4bbc2e1.js",
+    "./tiles.js?v=20260811-motion-lod-1": "https://martinalsen.github.io/viewregatta-race58-demo/analysis-20261217-r2/handheld/tiles-598a361d6fb2a77e.js",
+    "./visual_tokens_v2.js": "https://martinalsen.github.io/viewregatta-race58-demo/analysis-20261217-r2/handheld/visual_tokens_v2-4d54fa3f1cfa49f5.js"
+  },
+  "textureDirectory": "assets/j80-mobile-fd0087754b030342",
+  "textures": {
+    "J-80_base_D.tga.png": "632458541747826a462cd17e024d8c129f6afec04ce0692bca5d593e4c6d75c5",
+    "J-80_base_N.tga.png": "7c37c532b64f2b886ef6bbb95c31539e7f97ea48f1f56632316f446fffd0307c",
+    "J-80_base_R.tga.png": "b3f4d04b4e946de41425d7fd25801d35a1bc29c20dceacbe79e6ff750b65e375",
+    "J-80_base_A.tga.png": "454229d906c1437ae42bd8947f89804d075b06d31d407193f8d68491bddac82d",
+    "J-80_sail_D.tga.png": "d20f3f2a18c4b614d8b7f6ef88e295010059b951a707fdbaafad58ca560b7b30",
+    "J-80_sail_N.tga.png": "822cc188c96f4bb505a25d22b09aedc25266d8702753aa0e5e1089f7035f9a5f",
+    "J-80_sail_R.tga.png": "488e109d9becec2dda740ed8630abbfd215b606673f8c84f76f1cdd417011f8b"
+  }
+}

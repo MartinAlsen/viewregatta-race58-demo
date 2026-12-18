@@ -1,0 +1,10 @@
+--- a/visual_tokens_v2.js
++++ b/visual_tokens_v2.js
+@@ -17 +17 @@
+-    `url(${new URL('assets/visual-v2/Roboto.ttf', import.meta.url).href})`,
++    `url(${new URL('assets/visual-v2/Roboto.ttf', document.baseURI).href})`,
+@@ -35 +35,3 @@
+-  const scale = Math.min(PROOF_TOKENS.rasterScale, 8192/width, 8192/height);
++  const mobile = document.documentElement.classList.contains('mobile-replay');
++  const edge = mobile ? 2048 : 8192;
++  const scale = Math.min(mobile ? 1.5 : PROOF_TOKENS.rasterScale, edge / width, edge / height);

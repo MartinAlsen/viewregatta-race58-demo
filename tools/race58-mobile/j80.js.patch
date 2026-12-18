@@ -1,0 +1,34 @@
+--- a/j80.js
++++ b/j80.js
+@@ -1 +1 @@
+-import {drawGsysBowFields, J80_HULL_PAINT_REVISION} from './j80_hull_paint.js';
++import {drawGsysBowFields, J80_HULL_PAINT_REVISION} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/j80_hull_paint.js';
+@@ -2,0 +3 @@
++import {currentPerformanceProfile} from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/performance/performance-profile.js';
+@@ -8,4 +9,4 @@
+-import { J80_CFG, J80_GEOMETRY } from './j80-config.js?v=20260903-visual-master-lock-19';
+-import { drawBibVest, drawFlag, onBibsReady } from './flags.js?v=20260909-team-display-aliases-3';   // the crew wear the nation race bib on their vests
+-import { J80_PHONE_FRAME_PROOF, phoneFrameVisualTransform } from './j80_visual_transform.js';
+-import { jibCentrelineAngle } from './jib-trim.js?v=20260811-centred-jib-1';
++import { J80_CFG, J80_GEOMETRY } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/j80-config.js?v=20260903-visual-master-lock-19';
++import { drawBibVest, drawFlag, onBibsReady } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/flags.js?v=20260909-team-display-aliases-3';   // the crew wear the nation race bib on their vests
++import { J80_PHONE_FRAME_PROOF, phoneFrameVisualTransform } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/j80_visual_transform.js';
++import { jibCentrelineAngle } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/jib-trim.js?v=20260811-centred-jib-1';
+@@ -35 +36 @@
+-const ASSET = new URL('assets/j80/', import.meta.url).href;   // resolves relative to this module
++const ASSET = new URL('assets/j80/', document.baseURI).href;   // resolves relative to this module
+@@ -44 +45,4 @@
+-  const tl = new THREE.TextureLoader().setPath(ASSET);
++  // Select the source before decoding. Resizing a 4K bitmap after load still spikes phone memory.
++  const texturePath = currentPerformanceProfile('auto').id === 'light'
++    ? new URL('assets/j80-mobile-fd0087754b030342/', import.meta.url).href : ASSET;
++  const tl = new THREE.TextureLoader().setPath(texturePath);
+@@ -566 +570 @@
+-    img.src = new URL(`assets/${asset}`, import.meta.url).href;
++    img.src = new URL(`assets/${asset}`, document.baseURI).href;
+@@ -1514 +1518 @@
+-    img.src = new URL(`assets/${sternMarkAsset}`, import.meta.url).href;
++    img.src = new URL(`assets/${sternMarkAsset}`, document.baseURI).href;
+@@ -1876 +1880 @@
+-export { createParametricRaceJ80 as createJ80 } from './parametric_j80.js';
++export { createParametricRaceJ80 as createJ80 } from 'https://apps-viewregatta-public-race58.storage.googleapis.com/interactive-58-20261216-r1/core/audience2/parametric_j80.js';
