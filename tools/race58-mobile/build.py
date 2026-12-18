@@ -1,11 +1,12 @@
 """Rebuild Race 58's phone assets from the pinned public renderer (Pillow 12.3).
 
 Usage: python3 build.py OUTPUT_DIRECTORY
-The resulting tree has the same layout as the public handheld asset directory.
+Rebuild the texture overrides and copy the reviewed, content-addressed startup assets.
 """
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -46,6 +47,14 @@ def build(output):
                     image.save(dest, optimize=True)
                 if digest(dest) != spec["textures"][source.name]:
                     raise ValueError(f"Texture identity mismatch: {key}")
+
+    release = here.parents[1] / "docs" / "analysis-20261217-r2" / "handheld"
+    for filename, fingerprint in json.loads((here / "startup-assets.json").read_text()).items():
+        source = release / filename
+        if digest(source) != fingerprint:
+            raise ValueError(f"Startup asset identity mismatch: {filename}")
+        if (output / filename).resolve() != source.resolve():
+            shutil.copyfile(source, output / filename)
 
 
 if __name__ == "__main__":
